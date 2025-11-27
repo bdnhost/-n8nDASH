@@ -1,13 +1,14 @@
 import React from 'react';
-import { LayoutGrid, List, Zap } from 'lucide-react';
+import { LayoutGrid, List, Zap, Settings } from 'lucide-react';
 import { ViewMode } from '../types';
 
 interface HeaderProps {
   viewMode: ViewMode;
   setViewMode: (mode: ViewMode) => void;
+  onSettingsClick: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ viewMode, setViewMode }) => {
+export const Header: React.FC<HeaderProps> = ({ viewMode, setViewMode, onSettingsClick }) => {
   return (
     <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-6">
       <div className="flex items-center gap-3">
@@ -22,28 +23,36 @@ export const Header: React.FC<HeaderProps> = ({ viewMode, setViewMode }) => {
         </div>
       </div>
 
-      <div className="flex items-center bg-slate-800 p-1 rounded-lg border border-slate-700 self-start md:self-auto">
+      <div className="flex items-center gap-3 self-start md:self-auto">
+        <div className="flex items-center bg-slate-800 p-1 rounded-lg border border-slate-700">
+          <button
+            onClick={() => setViewMode('grid')}
+            className={`p-2 rounded-md transition-all ${viewMode === 'grid'
+                ? 'bg-slate-700 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+              }`}
+            aria-label="תצוגת רשת"
+          >
+            <LayoutGrid size={18} />
+          </button>
+          <button
+            onClick={() => setViewMode('list')}
+            className={`p-2 rounded-md transition-all ${viewMode === 'list'
+                ? 'bg-slate-700 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+              }`}
+            aria-label="תצוגת רשימה"
+          >
+            <List size={18} />
+          </button>
+        </div>
+
         <button
-          onClick={() => setViewMode('grid')}
-          className={`p-2 rounded-md transition-all ${
-            viewMode === 'grid' 
-            ? 'bg-slate-700 text-white shadow-sm' 
-            : 'text-slate-400 hover:text-slate-200'
-          }`}
-          aria-label="תצוגת רשת"
+          onClick={onSettingsClick}
+          className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-400 hover:text-slate-200 transition-colors"
+          aria-label="הגדרות"
         >
-          <LayoutGrid size={18} />
-        </button>
-        <button
-          onClick={() => setViewMode('list')}
-          className={`p-2 rounded-md transition-all ${
-            viewMode === 'list' 
-            ? 'bg-slate-700 text-white shadow-sm' 
-            : 'text-slate-400 hover:text-slate-200'
-          }`}
-          aria-label="תצוגת רשימה"
-        >
-          <List size={18} />
+          <Settings size={18} />
         </button>
       </div>
     </header>
