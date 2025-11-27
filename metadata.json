@@ -1,0 +1,5 @@
+{
+  "name": "N8N Manager Dashboard",
+  "description": "A modern, dark-themed dashboard for managing N8N automations with RTL support and real-time status tracking.",
+  "requestFramePermissions": []
+}
